@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Mock Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef1f7;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      background: #fff;
+      margin: 50px auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .question-box {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+    #timer {
+      text-align: right;
+      font-weight: bold;
+      color: #d9534f;
+    }
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #ccc;
+    }
+    .result {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 20px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>ICICI Mock Test</h2>
+  <div id="timer">Time Left: <span id="time">10:00</span> seconds</div>
+  <form id="quizForm">
+    <div class="question-box" id="questionBox">
+      <!-- Question will load here -->
+    </div>
+    <div class="buttons">
+      <button type="button" id="prevBtn">Previous</button>
+      <button type="button" id="nextBtn">Next</button>
+      <button type="submit" id="submitBtn" style="display:none;">Submit</button>
+    </div>
+  </form>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+const questions = [
+    {
+      question: "1. What is the full form of ICICI?",
+      options: ["Industrial Credit and Investment Corporation of India", "International Credit and Investment Company of India", "Indian Commercial and Industrial Corporation", "Integrated Credit and Investment Company of India"],
+      correct: "Industrial Credit and Investment Corporation of India"
+    },
+    {
+      question: "2. In which year was ICICI Bank founded?",
+      options: ["1990", "1994", "1998", "2002"],
+      correct: "1994"
+    },
+    {
+      question: "3. Who is the current CEO of ICICI Bank as of 2025?",
+      options: ["Sandeep Bakhshi", "Chanda Kochhar", "K. V. Kamath", "Aditya Puri"],
+      correct: "Sandeep Bakhshi"
+    },
+    {
+      question: "4. What is the tagline of ICICI Bank?",
+      options: ["Hum Hain Na", "We Understand Your World", "Khayaal Aapka", "Badhti Ka Naam Zindagi"],
+      correct: "Hum Hain Na"
+    },
+    {
+      question: "5. What is the minimum balance required for an ICICI Bank Regular Savings Account in metro areas?",
+      options: ["₹5,000", "₹10,000", "₹15,000", "₹20,000"],
+      correct: "₹10,000"
+    },
+    {
+      question: "6. Which ICICI Bank credit card is designed for frequent travelers?",
+      options: ["ICICI Bank Coral Credit Card", "ICICI Bank Rubyx Credit Card", "ICICI Bank Sapphiro Credit Card", "ICICI Bank Platinum Chip Credit Card"],
+      correct: "ICICI Bank Sapphiro Credit Card"
+    },
+    {
+      question: "7. What is the maximum tenure for an ICICI Bank personal loan?",
+      options: ["3 years", "5 years", "7 years", "10 years"],
+      correct: "7 years"
+    },
+    {
+      question: "8. What is the name of ICICI Bank's mobile banking app?",
+      options: ["iMobile Pay", "ICICI Pay", "EasyPay", "QuickPay"],
+      correct: "iMobile Pay"
+    },
+    {
+      question: "9. Which ICICI Bank account is tailored for senior citizens?",
+      options: ["Advantage Senior Citizen Account", "Regular Savings Account", "Privilege Banking Account", "Wealth Management Account"],
+      correct: "Advantage Senior Citizen Account"
+    },
+    {
+      question: "10. What is the interest calculation method for ICICI Bank savings accounts?",
+      options: ["Monthly Average Balance", "Daily Average Balance", "Quarterly Average Balance", "Yearly Average Balance"],
+      correct: "Daily Average Balance"
+    },
+    {
+      question: "11. Which ICICI Bank credit card is co-branded with Amazon Pay?",
+      options: ["ICICI Bank Coral Credit Card", "ICICI Bank Amazon Pay Credit Card", "ICICI Bank Rubyx Credit Card", "ICICI Bank Platinum Chip Credit Card"],
+      correct: "ICICI Bank Amazon Pay Credit Card"
+    },
+    {
+      question: "12. What is the minimum age to open an ICICI Bank Young Stars Account?",
+      options: ["5 years", "7 years", "10 years", "12 years"],
+      correct: "7 years"
+    },
+    {
+      question: "13. ICICI Bank's 'InstaBIZ' is designed for which group?",
+      options: ["Students", "Business Owners", "Salaried Individuals", "Senior Citizens"],
+      correct: "Business Owners"
+    },
+    {
+      question: "14. What is the tenure range for ICICI Bank's fixed deposits?",
+      options: ["7 days to 10 years", "1 month to 5 years", "6 months to 7 years", "1 year to 3 years"],
+      correct: "7 days to 10 years"
+    },
+    {
+      question: "15. Which ICICI Bank service allows instant international money transfers?",
+      options: ["Money2World", "QuickRemit", "GlobalPay", "FastTransfer"],
+      correct: "Money2World"
+    },
+    {
+      question: "16. What is the primary benefit of ICICI Bank's Wealth Management program?",
+      options: ["Free ATM withdrawals", "Dedicated Relationship Manager", "No Minimum Balance", "Higher Loan Limits"],
+      correct: "Dedicated Relationship Manager"
+    },
+    {
+      question: "17. Which ICICI Bank credit card offers accelerated reward points for online shopping?",
+      options: ["ICICI Bank Coral Credit Card", "ICICI Bank Amazon Pay Credit Card", "ICICI Bank Rubyx Credit Card", "ICICI Bank Expressions Credit Card"],
+      correct: "ICICI Bank Amazon Pay Credit Card"
+    },
+    {
+      question: "18. What is the maximum loan amount for an ICICI Bank home loan?",
+      options: ["₹50 lakh", "₹1 crore", "₹5 crore", "No upper limit"],
+      correct: "No upper limit"
+    },
+    {
+      question: "19. ICICI Bank's 'Insta Save Account' is a type of what?",
+      options: ["Fixed Deposit", "Digital Savings Account", "Current Account", "Recurring Deposit"],
+      correct: "Digital Savings Account"
+    },
+    {
+      question: "20. What is the name of ICICI Bank's wealth management service?",
+      options: ["ICICI Wealth", "Privilege Banking", "Wealth Select", "Private Banking"],
+      correct: "Private Banking"
+    },
+    {
+      question: "21. Which ICICI Bank credit card offers complimentary airport lounge access?",
+      options: ["ICICI Bank Coral Credit Card", "ICICI Bank Sapphiro Credit Card", "ICICI Bank Platinum Chip Credit Card", "ICICI Bank Expressions Credit Card"],
+      correct: "ICICI Bank Sapphiro Credit Card"
+    },
+    {
+      question: "22. What is the penalty for not maintaining the minimum balance in an ICICI Bank Regular Savings Account?",
+      options: ["₹100", "₹250", "₹500", "No penalty"],
+      correct: "₹500"
+    },
+    {
+      question: "23. ICICI Bank's 'Pockets' is primarily used for what?",
+      options: ["Mobile Banking", "Digital Wallet", "Investment Management", "Loan Applications"],
+      correct: "Digital Wallet"
+    },
+    {
+      question: "24. What is the name of ICICI Bank's AI-based chatbot?",
+      options: ["iPal", "Eva", "Sia", "Aria"],
+      correct: "iPal"
+    },
+    {
+      question: "25. What is the maximum interest rate offered by ICICI Bank for fixed deposits as of 2025?",
+      options: ["6.5%", "7.2%", "7.5%", "8.0%"],
+      correct: "7.2%"
+    }
+];
+
+  let currentIndex = 0;
+  let userAnswers = {};
+  let timeLeft = 600;
+
+  const questionBox = document.getElementById("questionBox");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const submitBtn = document.getElementById("submitBtn");
+  const resultDiv = document.getElementById("result");
+  const timeDisplay = document.getElementById("time");
+  const quizForm = document.getElementById("quizForm");
+
+  function loadQuestion(index) {
+    const q = questions[index];
+    let html = `<h4>${q.question}</h4>`;
+    q.options.forEach(opt => {
+      const checked = userAnswers[index] === opt ? "checked" : "";
+      html += `
+        <label><input type="radio" name="option" value="${opt}" ${checked}> ${opt}</label>
+      `;
+    });
+    questionBox.innerHTML = html;
+
+    prevBtn.disabled = index === 0;
+    nextBtn.style.display = index < questions.length - 1 ? "inline-block" : "none";
+    submitBtn.style.display = index === questions.length - 1 ? "inline-block" : "none";
+  }
+
+  function saveAnswer() {
+    const selected = document.querySelector('input[name="option"]:checked');
+    if (selected) {
+      userAnswers[currentIndex] = selected.value;
+    }
+  }
+
+  prevBtn.addEventListener("click", () => {
+    saveAnswer();
+    if (currentIndex > 0) {
+      currentIndex--;
+      loadQuestion(currentIndex);
+    }
+  });
+
+  nextBtn.addEventListener("click", () => {
+    saveAnswer();
+    if (currentIndex < questions.length - 1) {
+      currentIndex++;
+      loadQuestion(currentIndex);
+    }
+  });
+
+  quizForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    saveAnswer();
+    clearInterval(timer);
+
+    let score = 0;
+    questions.forEach((q, index) => {
+      if (userAnswers[index] === q.correct) {
+        score++;
+      }
+    });
+
+    quizForm.style.display = "none";
+    resultDiv.innerHTML = `You scored <strong>${score}</strong> out of ${questions.length}`;
+  });
+
+const timer = setInterval(() => {
+    timeLeft--;
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    timeDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      document.getElementById("submitBtn").click(); // Auto-submit
+    }
+}, 1000);
+
+  // Load first question
+  loadQuestion(currentIndex);
+</script>
+
+</body>
+</html>

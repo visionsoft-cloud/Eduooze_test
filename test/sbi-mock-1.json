@@ -1,0 +1,50 @@
+[
+    {
+        "type": "Comprehension",
+        "direction": "In the questions, two statements are given, followed by two conclusions I and II. You have to decide which of the given conclusions, if any, follows from the given statements. Even if it seems to be in variance from commonly known facts.",
+        "statements": [
+            "All cages are bars.",
+            "Only few fences are bars."
+        ],
+        "conclusions": [
+            "I. All cages are fences.",
+            "II. Some fences are cages."
+        ],
+        "options": [
+            "Only conclusion I follows",
+            "Only conclusion II follows",
+            "Either conclusion I or II follows",
+            "Neither conclusion I nor II follows",
+            "Both conclusion I and II follow"
+        ],
+        "correctAnswer": 4
+    },
+    {
+        "type": "Syllogism",
+        "direction": "Two statements are given, followed by two conclusions numbered I and II. Assuming the statements to be true, even if they seem to be at variance from commonly known facts, decide which conclusions logically follow(s) from the statements.",
+        "statements": [
+            "Some books are pens.",
+            "All pens are pencils."
+        ],
+        "conclusions": [
+            "I. Some books are pencils.",
+            "II. Some pencils are books."
+        ],
+        "options": [
+            "Only conclusion I follows",
+            "Only conclusion II follows",
+            "Both conclusion I and II follow",
+            "Either conclusion I or II follows",
+            "Neither conclusion I nor II follows"
+        ],
+        "correctAnswer": 3
+    },
+    {
+        "type": "Question Type 4",
+        "direction": "Direction for question 4.",
+        "statements": ["Statement 1 for Q4", "Statement 2 for Q4"],
+        "conclusions": ["I. Conclusion 1 for Q4", "II. Conclusion 2 for Q4"],
+        "options": ["Option A", "Option B", "Option C", "Option D", "Option E"],
+        "correctAnswer": 1
+    }
+]

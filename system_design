@@ -1,0 +1,25 @@
+Manage Session
+
+save results to database
+save refferal database
+fetch question from json file
+
+question = [
+    {
+        icici-bank{}
+    }
+]
+
+template literals in javascript
+
+<span> Qno.</span>
+<4> Direction</h4>
+
+<h2>Question</h2>
+<option></option>
+<option></option>
+<option></option>
+
+<save Us Next</sav>
+
+filter question from json jile;
